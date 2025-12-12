@@ -56,7 +56,7 @@ func _render_callback(p_effect_callback_type, p_render_data):
 		var uniform_array = PackedFloat32Array([exposure.x, exposure.y, exposure.z, exposure.w]).to_byte_array()
 
 		# ACompute handles uniform caching under the hood, as long as the exposure value doesn't change or the render target doesn't change, these functions will only do work once
-		exposure_compute.set_texture(0, input_image)
+		exposure_compute.set_image(0, input_image)
 		exposure_compute.set_uniform_buffer(1, uniform_array)
 		exposure_compute.set_push_constant(push_constant.to_byte_array())
 
